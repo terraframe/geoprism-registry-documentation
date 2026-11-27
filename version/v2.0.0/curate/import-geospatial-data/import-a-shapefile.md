@@ -40,7 +40,7 @@ Shapefiles are imported as follows:
 
 4. Click the **Choose file** button and select the zipped shapefile you'd like to import.
 5. Click **Submit**.
-6.  The _Attribute Matching_ window opens containing the attributes for the Geo-Object Type. The number of attributes that appears depends on the number of attributes created for the Geo-Object Type for which the shapefile is being imported. In the dropdown option for each field, choose the attribute from the shapefile being imported that matches the created attribute of the Geo-Object Type. If the Geo-Object Type has a Concept Set, match the column that holds each Geo-Object's classification to the **classification** attribute. Click the **Next** button.<br>
+6.  The _Attribute Matching_ window opens containing the attributes for the Geo-Object Type. The number of attributes that appears depends on the number of attributes created for the Geo-Object Type for which the shapefile is being imported. In the dropdown option for each field, choose the attribute from the shapefile being imported that matches the created attribute of the Geo-Object Type. If the Geo-Object Type has a Concept Set or Classification attributes, match the column that holds each classification to its attribute. The values must be the codes of Concepts in the attribute's Concept Set. Click the **Next** button.<br>
 
     <figure><img src="../../../../.gitbook/assets/Screenshot from 2026-09-23 15-39-55.png" alt=""><figcaption></figcaption></figure>
 

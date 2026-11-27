@@ -59,7 +59,7 @@ A `<type>` element defines a Geo-Object Type or a group. It goes inside an `<org
 
 ## Attribute XSD definition <a href="#attribute-xsd-definition" id="attribute-xsd-definition"></a>
 
-Put attributes inside an `<attributes>` element. The same attribute elements are used for Business Types and Concept Classes.
+Put attributes inside an `<attributes>` element. The same attribute elements are used for Business Types and Concept Classes, except that Concept Classes can't have `<classification>` attributes.
 
 ```xml
 <xs:complexType name="attributes">
@@ -69,7 +69,7 @@ Put attributes inside an `<attributes>` element. The same attribute elements are
     <xs:element name="integer" type="integer" />
     <xs:element name="decimal" type="decimal" />
     <xs:element name="date" type="date" />
-    <xs:element name="term" type="term" />
+    <xs:element name="classification" type="classification" />
   </xs:choice>
 </xs:complexType>
 
@@ -101,11 +101,29 @@ Put attributes inside an `<attributes>` element. The same attribute elements are
 <xs:complexType name="date">
   <xs:attributeGroup ref="attribute" />
 </xs:complexType>
+
+<xs:attributeGroup name="classification">
+  <xs:attributeGroup ref="attribute" />
+  <xs:attribute name="conceptSet" type="xs:string" use="required" />
+  <xs:attribute name="startDate" type="xs:string" use="required" />
+  <xs:attribute name="endDate" type="xs:string" use="required" />
+  <xs:attribute name="rootTerm" type="xs:string" use="optional" />
+  <!-- Only read for business types; geo object type attributes are always change over time -->
+  <xs:attribute name="changeOverTime" type="xs:boolean" use="optional" default="false" />
+</xs:attributeGroup>
+<xs:complexType name="classification">
+  <xs:attributeGroup ref="classification" />
+</xs:complexType>
 ```
 
-{% hint style="warning" %}
-The schema still includes a `term` attribute type with `option` elements, but term attributes aren't imported in this version. Use a Concept Set classification instead.
-{% endhint %}
+A `<classification>` element adds a [Classification attribute](../../configure/geo-objects-and-hierarchies/geographic-object-types-outside-a-group/manage-the-attributes-associated-to-a-geographic-object-type.md#classification-attributes). A type can have several.
+
+| Attribute | Description |
+| --------- | ----------- |
+| `conceptSet` | The code of the Concept Set whose Concepts are the allowed values. The Concept Set must already exist, or be defined earlier in the same file. |
+| `startDate`, `endDate` | The start and end dates of the classification, as `yyyy-MM-dd`. Use `4710-12-31` as the end date for no end date (shown as **Present** in the app). |
+| `rootTerm` | Optional. For a taxonomy Concept Set, the code of the Concept at the top of the branch to use. |
+| `changeOverTime` | Business Types only. `true` keeps a history of the attribute's values over time. The default is `false`. |
 
 ## Example
 
@@ -124,6 +142,7 @@ The schema still includes a `term` attribute type with `option` elements, but te
     <decimal code="ANNUAL_BUDGET" label="Annual budget" precision="12" scale="2" />
     <date code="OPENING_DATE" label="Opening date" />
     <boolean code="HAS_ELECTRICITY" label="Has electricity" />
+    <classification code="OWNERSHIP" label="Ownership" conceptSet="OWNERSHIP_TYPES" startDate="2020-01-01" endDate="4710-12-31" />
   </attributes>
   <group-item code="National_hospital" label="National hospital (MOH)" />
   <group-item code="Health_centre" label="Health centre (MOH)" />

@@ -31,7 +31,7 @@ Registry Administrators can manage the Concept Classes of their organization.
 Every Concept Class has default attributes, such as the code and name of each Concept. To store more information about each Concept, such as a definition or a source, add custom attributes:
 
 1.  Click the three-dot menu next to the Concept Class and select **Edit**.
-2.  In the **Attributes** section, click **+ Add**, fill out the **Add a new attribute** form and click **Submit**. The form is the same as for Business Types, including **Is change over time**. See [managing-attributes-of-a-business-type.md](../business-types/managing-attributes-of-a-business-type.md "mention").
+2.  In the **Attributes** section, click **+ Add**, fill out the **Add a new attribute** form and click **Submit**. The form is the same as for Business Types, including **Is change over time**, except that a Concept Class can't have **Classification** attributes. See [managing-attributes-of-a-business-type.md](../business-types/managing-attributes-of-a-business-type.md "mention").
 
 <figure><img src="../../../../.gitbook/assets/image (81).png" alt=""><figcaption></figcaption></figure>
 

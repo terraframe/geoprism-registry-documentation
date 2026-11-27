@@ -2,7 +2,7 @@
 
 See [.](./ "mention") for a definition of Concept and general overview.
 
-A Concept Set defines the allowed values for a Geo-Object Type's classification, drawn from your imported Concepts. Each Concept Set uses one Concept Class and one Concept Edge Type.
+A Concept Set defines the allowed values for a classification, drawn from your imported Concepts. Concept Sets are used by Geo-Object Types and Business Types. Each Concept Set uses one Concept Class and one Concept Edge Type.
 
 There are two types of concept sets:
 
@@ -19,12 +19,15 @@ If a taxonomy Concept Edge Type and your imported Concepts and their relationshi
 
 ## Where Concept Sets are used
 
-You select a Concept Set when [creating a Geo-Object Type](../geo-objects-and-hierarchies/geographic-object-types-outside-a-group/add-a-geographic-object-type.md). This adds an attribute called **classification** to the type. The Concept Set can't be added, changed or removed after the Geo-Object Type is created.
+There are two ways to use a Concept Set:
 
-When you import Geo-Object data, the **classification** field appears on the screen where you match the columns in your file to system fields. Select the column that holds each Geo-Object's classification. Its values must be Concepts in the Concept Set.
+* **The type's classification.** You select a Concept Set when [creating a Geo-Object Type](../geo-objects-and-hierarchies/geographic-object-types-outside-a-group/add-a-geographic-object-type.md). This adds an attribute called **classification** to the type. The Concept Set can't be added, changed or removed after the Geo-Object Type is created.
+* **Classification attributes.** You can add any number of attributes with the **Classification** data type to a [Geo-Object Type](../geo-objects-and-hierarchies/geographic-object-types-outside-a-group/manage-the-attributes-associated-to-a-geographic-object-type.md#classification-attributes) or a [Business Type](../business-types/managing-attributes-of-a-business-type.md#classification-attributes), at any time. Each one uses its own Concept Set and, for a taxonomy, its own **Root Term**, so different attributes can use different branches of the same taxonomy. Concept Classes can't have Classification attributes.
+
+When you import data, each classification appears on the screen where you match the columns in your file to system fields. Select the column that holds the classification. Its values must be the codes of Concepts in the Concept Set.
 
 {% hint style="warning" %}
-Prerequisite: Your Concepts and the relationships between them must be imported (see [Import Business Data](../../curate/import-business-data.md) and [Import Edge Data](../../curate/import-edge-data.md)) before you create a Geo-Object Type that uses the Concept Set, and before you import Geo-Object data to that type.
+Prerequisite: Your Concepts and the relationships between them must be imported (see [Import Business Data](../../curate/import-business-data.md) and [Import Edge Data](../../curate/import-edge-data.md)) before you create a Geo-Object Type or attribute that uses the Concept Set, and before you import data that uses it.
 {% endhint %}
 
 ## Creating a Concept Set

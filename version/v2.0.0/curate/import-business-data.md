@@ -17,6 +17,7 @@ Concept Objects imports the Concepts themselves, not the relationships between t
 * The spreadsheet must have a column with a unique **code** for each row. Geoprism Registry uses the code to tell whether a row is a new object or an update to an existing one.
 * Include a column for each attribute of the Business Type or Concept Class you want to import, such as the label.
 * Set each column to the data type of the attribute it will be matched to (text, number, date or boolean). Only columns of the matching type are offered when you match attributes.
+* For a [Classification attribute](../configure/business-types/managing-attributes-of-a-business-type.md#classification-attributes), use a text column that holds the **code** of a Concept in the attribute's Concept Set. A value that isn't in the Concept Set is recorded as an error on the import job.
 
 ## Importing the data
 

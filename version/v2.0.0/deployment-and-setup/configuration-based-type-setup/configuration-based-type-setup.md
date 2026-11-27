@@ -22,4 +22,4 @@ To create a type definition file from an existing instance:
 1.  On the **Geo-Objects and Hierarchies** page, click **Export Types**.
 2.  Select the **Organization** and click **Ok**. An XML file of that organization's types downloads to your computer.
 
-The exported file uses the same format as the import, with a few differences: directed acyclic graph and undirected graph types are written outside any organization, Concept Sets and label attributes aren't included, and classification attributes are written in a form the import doesn't read. Check and adjust the file before you import it into another instance.
+The exported file uses the same format as the import, with a few differences: directed acyclic graph and undirected graph types are written outside any organization, and Business Types' label attributes aren't included. Check and adjust the file before you import it into another instance.

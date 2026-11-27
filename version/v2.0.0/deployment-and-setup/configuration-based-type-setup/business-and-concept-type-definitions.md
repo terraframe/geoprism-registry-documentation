@@ -1,6 +1,6 @@
 # Business and Concept type definitions
 
-These elements go inside an `<organization>` element, like `<type>` and `<hierarchy>`. Business Types and Concept Classes use the same [attribute elements](configuration-based-type-setup-1.md#attribute-xsd-definition) as Geo-Object Types.
+These elements go inside an `<organization>` element, like `<type>` and `<hierarchy>`. Business Types and Concept Classes use the same [attribute elements](configuration-based-type-setup-1.md#attribute-xsd-definition) as Geo-Object Types. Concept Classes can't have `<classification>` attributes.
 
 ## XSD definition
 
@@ -51,9 +51,9 @@ These elements go inside an `<organization>` element, like `<type>` and `<hierar
 | `<concept-class>` | A [Concept Class](../../configure/concepts/concept-classes.md) | Uses the same structure as `<business-type>`. |
 | `<business-edge>` | A [Business Edge Type](../../configure/business-types/business-edge-types.md) | `parentTypeCode` and `childTypeCode` are the codes of the Business Types at each end. |
 | `<concept-edge>` | A [Concept Edge Type](../../configure/concepts/concept-edge-types.md) | `parentTypeCode` and `childTypeCode` are Concept Class codes. `discreteType` is required in practice; use `TAXONOMY`. |
-| `<concept-set>` | A [Concept Set](../../configure/concepts/concept-sets.md) | `conceptClass` and `conceptEdgeType` are codes. `discreteType` is required in practice: `ENUMERATION` or `TAXONOMY`. For a taxonomy, the importer also reads a `rootTerm` attribute with the code of the root Concept, although it isn't in the schema. |
+| `<concept-set>` | A [Concept Set](../../configure/concepts/concept-sets.md) | `conceptClass` and `conceptEdgeType` are codes; separate several codes with commas. `discreteType` is required in practice: `ENUMERATION` or `TAXONOMY`. For a taxonomy, `rootTerm` is the code of the root Concept. |
 
-Define Concept Classes and Concept Edge Types before the Concept Sets that use them, and Concept Sets before the Geo-Object Types that use them.
+Define Concept Classes and Concept Edge Types before the Concept Sets that use them, and Concept Sets before the Geo-Object Types and Business Types that use them, either as the type's classification or in a `<classification>` attribute.
 
 ## Example
 
@@ -70,6 +70,7 @@ Define Concept Classes and Concept Edge Types before the Concept Sets that use t
   <business-type code="Staff" label="Staff" labelAttribute="NAME">
     <attributes>
       <text code="NAME" label="Name" />
+      <classification code="WORKPLACE_TYPE" label="Workplace type" conceptSet="STRUCTURE_TYPES" rootTerm="Building" startDate="2020-01-01" endDate="4710-12-31" changeOverTime="true" />
     </attributes>
   </business-type>
 </organization>
